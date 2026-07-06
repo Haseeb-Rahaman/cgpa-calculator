@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo CGPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>CGPA Calculator</h1>
+        <div class="cgpa-display">
+            <span class="cgpa-label">CURRENT CGPA</span>
+            <span class="cgpa-value" id="overall-cgpa">0.00</span>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="controls-card">
+            <div class="mode-switcher">
+                <button id="btn-normal-mode" class="mode-btn active">Normal Mode</button>
+                <button id="btn-whatif-mode" class="mode-btn">What If Mode</button>
+            </div>
+        </div>
+
+        <!-- Normal Mode Section -->
+        <section id="normal-mode-section">
+            <div id="semesters-container">
+                <!-- Semester cards will be injected here -->
+            </div>
+            
+            <button id="add-semester-btn" class="action-btn block-btn add-btn">
+                + Add Semester
+            </button>
+        </section>
+
+        <!-- What If Mode Section -->
+        <section id="whatif-mode-section" class="hidden">
+            <div class="whatif-intro card">
+                <h3>Simulate Future Semesters</h3>
+                <p>Add future semesters with your expected SGPA to see how it affects your final CGPA.</p>
+                <div class="whatif-summary">
+                    <span class="badge">Target CGPA: <strong id="target-cgpa-display">0.00</strong></span>
+                </div>
+            </div>
+
+            <div id="future-semesters-container">
+                <!-- Future Semester cards will be injected here -->
+            </div>
+
+            <button id="add-future-semester-btn" class="action-btn block-btn add-btn-yellow">
+                + Add Future Semester
+            </button>
+        </section>
+
+    </main>
+
+    <template id="semester-template">
+        <div class="card semester-card">
+            <div class="semester-header">
+                <h2 class="semester-title">Semester <span class="sem-number">1</span></h2>
+                <div class="semester-actions">
+                    <span class="sgpa-badge">SGPA: <span class="sgpa-value">0.00</span></span>
+                    <button class="delete-btn btn-sm" aria-label="Delete Semester">X</button>
+                </div>
+            </div>
+            <div class="subjects-list">
+                <!-- Subjects go here -->
+            </div>
+            <button class="add-subject-btn action-btn-sm btn-cyan">+ Add Subject</button>
+        </div>
+    </template>
+
+    <template id="subject-template">
+        <div class="subject-row">
+            <input type="text" class="subject-name" placeholder="Subject Name">
+            <input type="number" class="subject-credits" placeholder="Credits" min="1" max="10">
+            <select class="subject-grade">
+                <option value="" disabled selected>Grade</option>
+                <option value="10">O (10)</option>
+                <option value="9">A+ (9)</option>
+                <option value="8">A (8)</option>
+                <option value="7">B+ (7)</option>
+                <option value="6">B (6)</option>
+                <option value="5">C (5)</option>
+                <option value="0">F (0)</option>
+            </select>
+            <button class="delete-subject-btn btn-sm" aria-label="Delete Subject">X</button>
+        </div>
+    </template>
+
+    <template id="future-semester-template">
+        <div class="card future-semester-card">
+            <div class="semester-header">
+                <h2 class="semester-title">Future Semester</h2>
+                <button class="delete-btn btn-sm" aria-label="Delete Future Semester">X</button>
+            </div>
+            <div class="subject-row">
+                <input type="number" class="future-credits" placeholder="Total Credits" min="1" max="40">
+                <input type="number" class="future-sgpa" placeholder="Expected SGPA" min="0" max="10" step="0.01">
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>

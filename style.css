@@ -1,0 +1,300 @@
+:root {
+    --bg-color: #fcf9f2;
+    --card-bg: #ffffff;
+    --text-main: #000000;
+    --border-color: #000000;
+    
+    --color-cyan: #00c2ff;
+    --color-yellow: #ffc83d;
+    --color-green: #82df8d;
+    --color-pink: #ff90e8;
+
+    --border-width: 3px;
+    --shadow-offset: 6px;
+    --shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+    --shadow-hover: 2px 2px 0px 0px var(--border-color);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-yellow);
+    padding: 20px;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.cgpa-display {
+    background-color: var(--card-bg);
+    padding: 10px 20px;
+    border: var(--border-width) solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cgpa-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.cgpa-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* Base Card Style */
+.card {
+    background-color: var(--card-bg);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+/* Mode Switcher */
+.controls-card {
+    margin-bottom: 30px;
+}
+
+.mode-switcher {
+    display: flex;
+    gap: 15px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: var(--card-bg);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+}
+
+.mode-btn.active {
+    background-color: var(--text-main);
+    color: white;
+}
+
+.mode-btn:hover {
+    transform: translate(4px, 4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Buttons */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.action-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    background-color: var(--color-green);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: all 0.1s ease;
+}
+
+.action-btn:hover {
+    transform: translate(4px, 4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.action-btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: none;
+}
+
+.action-btn-sm {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    background-color: var(--color-cyan);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+    transition: all 0.1s ease;
+}
+.action-btn-sm:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+}
+
+.block-btn {
+    display: block;
+    width: 100%;
+}
+
+.btn-cyan { background-color: var(--color-cyan); }
+.add-btn { background-color: var(--color-green); }
+.add-btn-yellow { background-color: var(--color-yellow); }
+
+.delete-btn {
+    background-color: var(--color-pink);
+    border: var(--border-width) solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 3px 3px 0px 0px var(--border-color);
+    transition: all 0.1s ease;
+}
+.delete-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--border-color);
+}
+
+.delete-subject-btn {
+    background-color: var(--color-pink);
+    border: 2px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transition: all 0.1s ease;
+}
+.delete-subject-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px var(--border-color);
+}
+
+
+/* Semesters */
+.semester-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.semester-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.semester-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sgpa-badge {
+    background-color: var(--text-main);
+    color: white;
+    padding: 5px 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid var(--border-color);
+}
+
+/* Subjects */
+.subjects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.subject-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+input, select {
+    font-family: inherit;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    background-color: var(--bg-color);
+    outline: none;
+    font-weight: 600;
+}
+
+input:focus, select:focus {
+    background-color: var(--card-bg);
+    box-shadow: 3px 3px 0px 0px var(--border-color);
+}
+
+.subject-name {
+    flex: 2;
+}
+
+.subject-credits, .subject-grade, .future-credits, .future-sgpa {
+    flex: 1;
+}
+
+/* What If section */
+.hidden {
+    display: none !important;
+}
+
+.whatif-intro {
+    background-color: var(--color-cyan);
+}
+.whatif-intro h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+.whatif-summary {
+    margin-top: 15px;
+}
+.badge {
+    display: inline-block;
+    background-color: var(--card-bg);
+    padding: 8px 15px;
+    border: var(--border-width) solid var(--border-color);
+    font-weight: 800;
+    box-shadow: 3px 3px 0px 0px var(--border-color);
+}
+
+@media (max-width: 600px) {
+    .subject-row {
+        flex-wrap: wrap;
+    }
+    .subject-name {
+        flex: 100%;
+    }
+}
