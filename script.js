@@ -164,9 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const futureSemesters = futureSemestersContainer.querySelectorAll('.future-semester-card');
             futureSemesters.forEach(sem => {
                 const credits = parseFloat(sem.querySelector('.future-credits').value) || 0;
-                const expectedSgpa = parseFloat(sem.querySelector('.future-sgpa').value) || 0;
+                const expectedSgpa = parseFloat(sem.querySelector('.future-sgpa').value);
                 
-                if (credits > 0 && expectedSgpa > 0) {
+                if (credits > 0 && !isNaN(expectedSgpa) && expectedSgpa >= 0 && expectedSgpa <= 10) {
                     futureCredits += credits;
                     futurePoints += (credits * expectedSgpa);
                 }
